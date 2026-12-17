@@ -1,0 +1,15 @@
+# Exclude local dev, secrets, and docs from Cloud Build upload
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+docs/
+*.md
+seed_bigquery.py
+bigquery_schema.sql
+deploy.sh
+.agents/

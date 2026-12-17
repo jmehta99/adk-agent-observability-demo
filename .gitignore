@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & Secrets (NEVER commit credentials!)
+.env
+.env.*
+!.env.example
+*.json
+*credentials*.json
+*service-account*.json
+*.pem
+*.key
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local temporary / scratch outputs
+scratch/
+*.log
+*.tmp

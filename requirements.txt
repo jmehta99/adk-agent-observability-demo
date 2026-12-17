@@ -1,0 +1,12 @@
+streamlit>=1.30.0
+plotly>=5.18.0
+pandas>=2.0.0
+numpy>=1.24.0
+google-cloud-bigquery>=3.14.0
+google-cloud-geminidataanalytics>=0.13.7
+db-dtypes>=1.2.0
+pyarrow>=13.0.0
+statsmodels>=0.14.0
+scipy>=1.11.0
+duckdb>=1.0.0
+python-dotenv>=1.0.0
