@@ -111,7 +111,7 @@ routing_metrics = connector.get_routing_metrics(df_events)
 latency_metrics = connector.get_latency_insights(df_events)
 finops_metrics = connector.get_token_finops(df_events)
 reliability_metrics = connector.get_reliability_metrics(df_events)
-opt_metrics = connector.get_optimization_predictions(df_events)
+opt_metrics = connector.get_optimization_predictions(df_events, days=date_days)
 
 # Header Section
 active_project_text = (
@@ -580,7 +580,7 @@ with tab5:
     with oc2:
         st.markdown("### 🔮 6-Month Projected Token Volume Forecast")
         future_dates = [datetime.now() + timedelta(days=i * 15) for i in range(12)]
-        base_tokens = (df_events["tokens_prompt"].sum() / 30) if not df_events.empty else 100000
+        base_tokens = (df_events["tokens_prompt"].sum() / max(int(date_days), 1)) if not df_events.empty else 100000
         projected_tokens = [base_tokens * (1.15**i) for i in range(12)]
         forecast_df = pd.DataFrame({"Projection Date": future_dates, "Projected Daily Tokens": projected_tokens})
 

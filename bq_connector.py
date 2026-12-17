@@ -624,13 +624,14 @@ class BigQueryAgentConnector:
         }
 
     # Domain 5: Optimization & Scaling Predictions
-    def get_optimization_predictions(self, df):
+    def get_optimization_predictions(self, df, days=30):
         """Calculates Gemini Prompt Caching ROI & 6-Month Token Volume Forecast."""
         if df.empty or "tokens_prompt" not in df.columns:
             return {"monthly_savings_usd": 0, "cache_eligibility_pct": 0, "eligible_cached_tokens_m": 0}
 
+        window_days = max(int(days or 30), 1)
         eligible_cached_tokens = df["tokens_cached_prefix"].sum() if "tokens_cached_prefix" in df.columns else 0
-        estimated_monthly_savings = (eligible_cached_tokens / 1e6) * 0.0375 * 30
+        estimated_monthly_savings = (eligible_cached_tokens / window_days * 30 / 1e6) * 0.0375
 
         total_prompt = df["tokens_prompt"].sum()
         cache_eligibility_pct = (
