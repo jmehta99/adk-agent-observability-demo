@@ -607,13 +607,16 @@ with tab5:
 with tab6:
     st.subheader("🤖 BigQuery Conversational Analytics Agent")
 
+    placeholder_projects = {"", "my-gcp-project", "my-gcp-project-123", "your-gcp-project", "unknown-project", "acme-prod-gcp"}
+    clean_input_project = gcp_project.strip()
+    clean_env_project = "" if ENV_GCP_PROJECT in placeholder_projects else ENV_GCP_PROJECT
     ca_project_id = (
-        gcp_project.strip()
-        if gcp_project.strip()
+        clean_input_project
+        if clean_input_project and clean_input_project not in placeholder_projects
         else (
             connector.resolved_project
-            if connector.resolved_project and connector.resolved_project not in {"unknown-project", "your-gcp-project"}
-            else ENV_GCP_PROJECT
+            if connector.resolved_project and connector.resolved_project not in placeholder_projects
+            else clean_env_project
         )
     )
 
@@ -956,15 +959,20 @@ LIMIT 20;""",
         st.write("")
         if st.button("🔄 Reset Editor"):
             st.session_state["free_form_sql"] = sql_templates[preset_choice]
+            st.session_state["sql_editor_area"] = sql_templates[preset_choice]
 
     mode_key = f"{demo_mode}:{preset_choice}"
-    if "free_form_sql" not in st.session_state or mode_key != st.session_state.get("last_preset_key"):
+    if (
+        "free_form_sql" not in st.session_state
+        or "sql_editor_area" not in st.session_state
+        or mode_key != st.session_state.get("last_preset_key")
+    ):
         st.session_state["free_form_sql"] = sql_templates[preset_choice]
+        st.session_state["sql_editor_area"] = sql_templates[preset_choice]
         st.session_state["last_preset_key"] = mode_key
 
     user_sql = st.text_area(
         "Edit or write your custom SQL query below:",
-        value=st.session_state["free_form_sql"],
         height=200,
         key="sql_editor_area",
         help="Write BigQuery Standard SQL (Live Mode) or DuckDB SQL (Demo Mode).",

@@ -662,9 +662,12 @@ class ConversationalAnalyticsAgent:
         table_id: str | None = None,
         location: str | None = None,
     ):
+        placeholder_projects = {"", "my-gcp-project", "my-gcp-project-123", "your-gcp-project", "unknown-project", "acme-prod-gcp"}
         resolved_env_project = os.environ.get("GCP_PROJECT", "").strip()
+        if resolved_env_project in placeholder_projects:
+            resolved_env_project = ""
         clean_project = (project_id or "").strip()
-        if not clean_project or clean_project in {"my-gcp-project", "my-gcp-project-123", "your-gcp-project", "unknown-project"}:
+        if not clean_project or clean_project in placeholder_projects:
             clean_project = resolved_env_project
 
         self.project_id = clean_project
